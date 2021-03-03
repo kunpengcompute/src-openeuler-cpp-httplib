@@ -40,7 +40,7 @@ cp %{buildroot}/%{_includedir}/httplib.h %{buildroot}/%{_docdir}/%{name}
 %doc README.md appveyor.yml split.py
 %{_includedir}/*
 %{_docdir}/%{name}/httplib.h
-%{_docdir}/%{name}/example/*
+%{_docdir}/%{name}/example
 
 %changelog
 * Wed Mar 03 2021 Liu Gang <liuganga@uniontech.com>
