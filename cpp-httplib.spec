@@ -1,5 +1,5 @@
 Name:    cpp-httplib
-Version: 0.18.0
+Version: 0.18.1
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
@@ -59,6 +59,9 @@ export GTEST_FILTER='_Online$'
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Sun Nov 17 2024 Funda Wang <fundawang@yeah.net> - 0.18.1-1
+- update to 0.18.1
+
 * Thu Sep 19 2024 Funda Wang <fundawang@yeah.net> - 0.18.0-1
 - update to 0.18.0
 
