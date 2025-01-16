@@ -1,12 +1,12 @@
 Name:    cpp-httplib
-Version: 0.18.1
+Version: 0.18.3
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v%{version}.tar.gz
 BuildRequires: gcc-c++
-BuildRequires: meson >= 0.62.0
+BuildRequires: cmake
 BuildRequires: pkgconfig(libcurl)
 BuildRequires: pkgconfig(gtest)
 BuildRequires: pkgconfig(libbrotlicommon)
@@ -37,16 +37,16 @@ Development files only.
 %autosetup -p1 -n %{name}-%{version}
 
 %build
-%meson -Dcpp-httplib_compile=true -Dcpp-httplib_test=true \
-       --buildtype=release
-%meson_build
+%cmake -DBUILD_SHARED_LIBS=ON -DHTTPLIB_COMPILE=ON -DHTTPLIB_TEST=ON
+%cmake_build
 
 %install
-%meson_install
+%cmake_install
+rm -r $RPM_BUILD_ROOT%{_docdir}/httplib
+rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 
 %check
-export GTEST_FILTER='_Online$'
-%meson_test
+%ctest --parallel 1 --exclude-regex '_Online$'
 
 %files
 %license LICENSE
@@ -56,9 +56,19 @@ export GTEST_FILTER='_Online$'
 %doc README.md example
 %{_includedir}/httplib.h
 %{_libdir}/lib%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
+%{_libdir}/cmake/httplib
 
 %changelog
+* Thu Jan 16 2025 yaoxin <1024769339@qq.com> - 0.18.3-1
+- Update to 0.18.3:
+  * Regression: Client keep-alive subsequent requests very slow #1997
+  * 304 Not Modified response stalls until timeout #1998
+  * Fix the problem that CreateFile2 in mmap::open fails to … #1973
+  * Default Accept-Encoding header for the client #1975
+  * SSLClientReconnection fails on Windows #1980
+  * delay in keep_alive due to sleep #1969
+  * missing query pararm in httplib::Client::send #1985
+
 * Sun Nov 17 2024 Funda Wang <fundawang@yeah.net> - 0.18.1-1
 - update to 0.18.1
 
