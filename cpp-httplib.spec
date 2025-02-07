@@ -2,11 +2,13 @@
 
 Name:    cpp-httplib
 Version: 0.12.4
-Release: 2
+Release: 3
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
+# https://build.opensuse.org/request/show/1243613
+Patch0:  CVE-2025-0825.patch
 
 BuildRequires:  gcc-c++ meson >= 0.47.0 openssl openssl-devel brotli-devel gtest-devel zlib-devel
 
@@ -43,6 +45,9 @@ export GTEST_FILTER='_Online$'
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Fri Feb 07 2025 yaoxin <1024769339@qq.com> - 0.12.4-3
+- Fix CVE-2025-0825
+
 * Wed Sep 27 2023 Chenxi Mao <chenxi.mao@suse.com> - 0.12.4-2
 - Add openssl to build require list to fix build error
 
