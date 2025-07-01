@@ -1,49 +1,74 @@
 Name:    cpp-httplib
-Version: 0.14.0
-Release: 4
+Version: 0.22.0
+Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
-Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/cpp-httplib-%{version}.tar.gz
-Patch0:  CVE-2025-0825.patch
-Patch1:  CVE-2025-46728.patch
-
-BuildRequires:  gcc-c++ meson >= 0.47.0 openssl openssl-devel brotli-devel gtest-devel zlib-devel
-Requires:       openssl-devel, glibc-devel, zlib-devel
+Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
+BuildRequires: gcc-c++
+BuildRequires: cmake
+BuildRequires: pkgconfig(libcurl)
+BuildRequires: pkgconfig(gtest)
+BuildRequires: pkgconfig(libbrotlicommon)
+BuildRequires: pkgconfig(libbrotlidec)
+BuildRequires: pkgconfig(libbrotlienc)
+BuildRequires: pkgconfig(openssl) >= 3.0.0
+BuildRequires: pkgconfig(zlib)
+BuildRequires: /usr/bin/openssl
+BuildRequires: /usr/bin/python3
 
 %description
 A C++11 single-file header-only cross platform HTTP/HTTPS library.
 It's extremely easy to setup. Just include httplib.h file in your code!
 
+%package devel
+Summary:        A C++11 single-file header-only cross platform HTTP/HTTPS library
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Conflicts:      %{name} < 0.18.0
+
+%description devel
+A C++11 single-file header-only cross platform HTTP/HTTPS library.
+It's extremely easy to setup. Just include the httplib.h file in your code!
+NOTE: This is a multi-threaded 'blocking' HTTP library.
+If you are looking for a 'non-blocking' library, this is not the one that you want.
+Development files only.
+
 %prep
 %autosetup -p1 -n %{name}-%{version}
 
 %build
-%meson -Dcpp-httplib_compile=true -Dcpp-httplib_test=true \
-       --buildtype=release
-%meson_build
+%cmake \
+    -S %{_vpath_srcdir} \
+    -B %{_vpath_builddir} \
+    -DBUILD_SHARED_LIBS=ON \
+    -DHTTPLIB_COMPILE=ON \
+    -DHTTPLIB_TEST=ON
+cmake --build %{_vpath_builddir} %{?_smp_mflags} --verbose
 
 %install
-%meson_install
-
-%pre
-%preun
-%post
-%postun
+DESTDIR="%{buildroot}" cmake --install %{_vpath_builddir}
+rm -r $RPM_BUILD_ROOT%{_docdir}/httplib
+rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 
 %check
-export GTEST_FILTER='_Online$'
-%meson_test
+cd %{_vpath_builddir}
+/usr/bin/ctest --output-on-failure --force-new-ctest-process %{?_smp_mflags} --parallel 1 --exclude-regex '_Online$'
+cd -
 
 %files
-%license  LICENSE
+%license LICENSE
+%{_libdir}/lib%{name}.so.*
+
+%files devel
 %doc README.md example
 %{_includedir}/httplib.h
 %{_libdir}/lib%{name}.so
-%{_libdir}/lib%{name}.so.*
-%{_libdir}/pkgconfig/%{name}.pc
+%{_libdir}/cmake/httplib
 
 %changelog
+* Tue Jul 01 2025 yaoxin <1024769339@qq.com> - 0.22.0-1
+- Update to 0.22.0 for fix CVE-2025-52887
+
 * Wed May 07 2025 yaoxin <1024769339@qq.com> - 0.14.0-4
 - Fix CVE-2025-46728
 
