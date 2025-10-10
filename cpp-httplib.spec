@@ -1,5 +1,5 @@
 Name:    cpp-httplib
-Version: 0.24.0
+Version: 0.26.0
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
@@ -59,6 +59,13 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Fri Oct 10 2025 Ge Wang <wang__ge@126.com> - 0.26.0-1
+- Update package to version 0.26.0
+  * Addressed an unspecified issue
+  * handle EAI_ALLDONE from gai_suspend in getaddrinfo_with_timeout
+  * Resolved issue as discussed in #2224
+  *  Fix inconsistent use of macro TARGET_OS_OSX on macOS
+
 * Mon Aug 25 2025  openeuler_bot <infra@openeuler.sh> - 0.24.0-1
 - update cpp-httplib to 0.24.0 
 
