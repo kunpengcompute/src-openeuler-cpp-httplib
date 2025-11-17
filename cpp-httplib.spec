@@ -1,10 +1,11 @@
 Name:    cpp-httplib
-Version: 0.26.0
+Version: 0.27.0
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch000: remove-REMOTE_PORT-dependency.patch
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig(libcurl)
@@ -59,6 +60,15 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Fri Nov 14 2025 shaojiansong <shaojiansong@kylinos.cn> - 0.27.0-1
+- Update package to version 0.27.0
+  * SSL Error Reporting Improvements #2251
+  * SSL Client Certificate Authentication #2250
+  * IPv6 Host Header Support #2237
+  * Memory Safety Fix #2232
+  * EventDispatcher Stability #2257
+  * Threading Issues #2255, #2256
+
 * Fri Oct 10 2025 Ge Wang <wang__ge@126.com> - 0.26.0-1
 - Update package to version 0.26.0
   * Addressed an unspecified issue
