@@ -1,13 +1,12 @@
 %global __cmake_in_source_build 0
 Name:    cpp-httplib
-Version: 0.22.0
-Release: 2
+Version: 0.27.0
+Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:  CVE-2025-53629-pre.patch
-Patch1:  CVE-2025-53629.patch
+Patch0:  remove-REMOTE_PORT-dependency.patch
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig(libcurl)
@@ -62,6 +61,9 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Mon Dec 08 2025 yaoxin <1024769339@qq.com> - 0.27.0-1
+- Update to 0.27.0 for fix CVE-2025-66570 and CVE-2025-66577
+
 * Tue Jul 15 2025 yaoxin <1024769339@qq.com> - 0.22.0-2
 - Fix CVE-2025-53629
 
