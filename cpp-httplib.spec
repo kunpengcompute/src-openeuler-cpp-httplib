@@ -1,6 +1,6 @@
 %global __cmake_in_source_build 0
 Name:    cpp-httplib
-Version: 0.37.0
+Version: 0.37.1
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
@@ -60,6 +60,9 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Thu Mar 12 2026 Funda Wang <fundawang@yeah.net> - 0.37.1-1
+- update to 0.37.1
+
 * Sun Mar 08 2026 Funda Wang <fundawang@yeah.net> - 0.37.0-1
 - update to 0.37.0
 
