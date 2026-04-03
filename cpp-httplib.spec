@@ -1,10 +1,12 @@
 Name:    cpp-httplib
-Version: 0.38.0
+Version: 0.40.0
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
+# https://github.com/yhirose/cpp-httplib/issues/2414
+Patch0:  Fix-WebSocketIntegrationTest.SocketSettings-fails.patch
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig(libcurl)
@@ -59,6 +61,9 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Fri Apr 03 2026 yaoxin <1024769339@qq.com> - 0.40.0-1
+- Update to 0.40.0 for fix CVE-2026-33745 and CVE-2026-34441
+
 * Mon Mar 16 2026 yaoxin <1024769339@qq.com> - 0.38.0-1
 - Update to 0.38.0 for fix CVE-2026-32627
 
