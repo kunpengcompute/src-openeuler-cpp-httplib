@@ -1,5 +1,5 @@
 Name:    cpp-httplib
-Version: 0.53.0
+Version: 0.53.1
 Release: 1
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
@@ -59,6 +59,9 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Sun Aug 16 2026 Funda Wang <fundawang@yeah.net> - 0.53.1-1
+- update to 0.53.1
+
 * Tue Aug 11 2026 Funda Wang <fundawang@yeah.net> - 0.53.0-1
 - update to 0.53.0
 
