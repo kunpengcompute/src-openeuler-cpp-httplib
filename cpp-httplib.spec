@@ -1,11 +1,13 @@
 %global __cmake_in_source_build 0
 Name:    cpp-httplib
 Version: 0.46.0
-Release: 1
+Release: 2
 Summary: A C++ header-only HTTP/HTTPS server and client library 
 License: MIT
 URL:	 https://github.com/yhirose/cpp-httplib
 Source0: https://github.com/yhirose/cpp-httplib/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch1: backport-CVE-2026-77358.patch
+
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig(libcurl)
@@ -60,6 +62,9 @@ rm -r $RPM_BUILD_ROOT%{_licensedir}/httplib
 %{_libdir}/cmake/httplib
 
 %changelog
+* Fri Aug 28 2026 chenyanpan <chenyanpan@xfusion.com> - 0.46.0-2
+- Fix CVE-2026-77358
+
 * Sat May 30 2026 Funda Wang <fundawang@yeah.net> - 0.46.0-1
 - update to 0.46.0
 
